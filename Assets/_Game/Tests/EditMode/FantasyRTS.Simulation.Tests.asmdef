@@ -1,0 +1,6 @@
+{
+    "name": "FantasyRTS.Simulation.Tests",
+    "references": ["FantasyRTS.Simulation"],
+    "includePlatforms": ["Editor"],
+    "optionalUnityReferences": ["TestAssemblies"]
+}

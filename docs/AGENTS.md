@@ -1,0 +1,1 @@
+The game design document provides long-term context, not authorization to implement features. Only implement requirements explicitly specified in the assigned ticket. Do not resolve undecided design questions independently.

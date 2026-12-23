@@ -1,0 +1,4 @@
+# 6000.2.12f1, AMD Ryzen 5 5600X 6-Core Processor, NVIDIA GeForce RTX 3050, Windows 11  (10.0.26200) 64bit, 1280x720
+profile,radius,sectors,portals,pairs,gateways,edges,graphPayloadBytes,profilePayloadBytes,build_ms
+0,0.5,49,85,1166,2196,111100,3738188,60000,250.353
+1,1.5,49,84,1124,2116,104776,3532224,60000,220.602

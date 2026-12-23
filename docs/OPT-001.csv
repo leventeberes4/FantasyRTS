@@ -1,0 +1,4 @@
+# 6000.2.12f1, development=True, Windows 11  (10.0.26200) 64bit, AMD Ryzen 5 5600X 6-Core Processor, 12 threads, RAM=16309MB, NVIDIA GeForce RTX 3050, VRAM=8042MB, Direct3D 12 [level 12.1], 1280x720, Windowed, PC, vSync=0, target=-1, Hz=20
+case,units,frames,ticks,wall_ms,frame_ms,tick_ms,peak_tick_ms,paths,detours,path_total_ms,path_mean_ms,separation_ms_tick,presentation_ms_frame,managed_bytes,bytes_frame,peak_frame_bytes,active
+obstacle,250,10443,160,8000.060,0.76607,1.23502,61.84320,250,224,61.12520,0.244501,0.68333,0.06111,17317632,1658.30,16207064,250
+obstacle,1000,4836,160,8002.187,1.65471,4.47240,172.61330,1000,448,167.97540,0.167975,2.82286,0.28162,33646112,6957.43,32968568,1000
