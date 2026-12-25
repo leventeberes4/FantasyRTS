@@ -1,6 +1,19 @@
 # MOV-004 — Drawn destination arrangements
 
-**Status:** Pending (future gameplay ticket)
+**Status:** Implemented in Frontier matches, pending live input verification.
+
+Right-drag with 2–256 selected units to draw up to 128 samples. Release to
+commit or press Escape to cancel. Cyan marks requested slots, gold marks
+corrections, and red prevents the entire order from committing.
+
+Valid slots take priority. For a blocked slot or a single-unit move, scan
+back toward that unit in 0.25 m steps and bisect the first clear interval
+nine times. This resolves the boundary within 0.5 mm for a single transition.
+Clear gaps narrower than the scan step can be missed. The host recomputes
+the assignment before issuing moves.
+
+EditMode coverage in DrawnArrangementTests includes arc spacing, crowded
+slots, wall clearance, disconnected terrain, atomic rejection and detours.
 
 **Dependencies:** Shared group movement and clearance-safe settlement, selection and move-command input.
 
@@ -28,4 +41,4 @@ Allow the player to hold the right mouse button and draw a line or arbitrary cur
 
 ## Out of scope
 
-Route drawing, formations preserved during travel, tactical formation behaviors, networking and implementation in the current movement correction.
+Route drawing, formations preserved during travel and tactical formation behaviors.

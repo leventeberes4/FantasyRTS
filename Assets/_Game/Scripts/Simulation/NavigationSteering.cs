@@ -135,7 +135,7 @@ namespace FantasyRTS.Simulation
                 if (terminal && (state == NavigationRequestState.CapacityWait ||
                     lastTick - agent.TerminalRequestedTick >= 20))
                     return FollowFallback(agent, position, x, z, sector);
-                return default;
+                return PendingStep(agent,position,x,z);
             }
             CancelFallback(agent);
             if (!NavigationDirections.TryOffset((NavigationDirection)direction, out int dx, out int dz))
@@ -158,6 +158,8 @@ namespace FantasyRTS.Simulation
                 if (TryReadField(unitId, nx, nz, out _, out _, prefetch: true) != NavigationRequestState.Ready)
                 {
                     agent.GatewayReady = false;
+                    var pending=PendingStep(agent,position,x,z);
+                    if(pending.State==NavigationStepState.Move) return pending;
                     return shared || At(position, center) ? default : CommitTarget(agent, position, center, sector, sector);
                 }
                 // A crossing starts at the boundary-side center.

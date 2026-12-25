@@ -52,6 +52,16 @@ public sealed class DevelopmentNavigation : MonoBehaviour
 
     public NavigationGrid Grid { get; private set; }
 
+    public void UseBattlefield(NavigationGrid grid)
+    {
+        Grid = grid;
+        showGrid = false;
+#if UNITY_EDITOR || DEVELOPMENT_BUILD
+        showSectorsAndPortals = showHierarchicalRoute = showIntegrationCosts = showFlowDirections = false;
+#endif
+        foreach (Transform child in transform) child.gameObject.SetActive(false);
+    }
+
     private void Awake()
     {
         Grid = BuildGrid();

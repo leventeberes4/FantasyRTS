@@ -37,6 +37,14 @@ public sealed class RtsCamera : MonoBehaviour
     private Vector2 lastPointer;
     private bool dragging;
 
+    public void Focus(Vector3 point, float zoom)
+    {
+        center = targetCenter = point;
+        distance = targetZoom = Mathf.Clamp(zoom, minZoom, maxZoom);
+        zoomVelocity = 0;
+        dragVelocity = Vector3.zero;
+    }
+
     private void OnValidate()
     {
         maxZoom = Mathf.Max(minZoom, maxZoom);

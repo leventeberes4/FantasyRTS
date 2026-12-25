@@ -84,7 +84,9 @@ namespace FantasyRTS.Simulation
             if (distance > extent || !CanSettle(unit, unit.Position, anchor)) return false;
             Vector3 candidate = distance <= step ? anchor :
                 unit.Position + (anchor - unit.Position) * (step / distance);
-            registry.QueryRadius(unit.Position, unit.CollisionRadius + maxRadius + step + maxStep + MovingGap,
+            // Include the full three-step contact probe used below, even for
+            // legacy movement where the staged-neighbour allowance is zero.
+            registry.QueryRadius(unit.Position, unit.CollisionRadius + maxRadius + 3 * step + maxStep + MovingGap,
                 approachNeighbors);
             bool currentClear = true, candidateClear = true, restingContact = false, nearbyContact = false;
             Vector3 travel = candidate - unit.Position;

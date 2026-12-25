@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1cee5cdf7ee30bc49a7997c23e9900a6, type: 3}
+  m_Name: FrontierPreview
+  m_EditorClassIdentifier: Assembly-CSharp::BattlefieldProfile
+  settings:
+    seed: 1739
+    widthMetres: 512
+    depthMetres: 512
+    sampleMetres: 1
+    navigationMetres: 2
+    chunkMetres: 32
+    regionMetres: 96
+    edgeWarpMetres: 21
+    forestPercent: 25
+    farmlandPercent: 13
+    ridgePercent: 12
+    enchantedPercent: 8
+    marshPercent: 7
+    waterPercent: 5
+  landscape:
+    reliefMetres: 36
+    roadWidthMetres: 6
+    plotMetres: 32
+    tributaries: 1

@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8a6a0c3021bbcc0469325e03fb1f01ca, type: 3}
+  m_Name: LandscapeAssets
+  m_EditorClassIdentifier: Assembly-CSharp::LandscapeAssets
+  catalog:
+  - role: 0
+    mesh: {fileID: -7366237334330142066, guid: b3ee6f5ca3014534d94731d407275599, type: 3}
+  - role: 0
+    mesh: {fileID: 7584609718713734476, guid: b4419b6c58bfbb2468eb9253da64b8ae, type: 3}
+  - role: 1
+    mesh: {fileID: -7015932887185131003, guid: d87bf4ee4e89cb44baf4b38aeb20c371, type: 3}
+  - role: 1
+    mesh: {fileID: -8746335690409688321, guid: 435d15d6221f8f44db28a82c989a19c4, type: 3}
+  - role: 2
+    mesh: {fileID: -1566546524116089583, guid: 919ea6bcef777c2438899cd4c6103637, type: 3}
+  - role: 2
+    mesh: {fileID: 5571075714531852928, guid: 4b86b06e592f2614f8a27dd1ad15f87a, type: 3}
+  - role: 2
+    mesh: {fileID: -3391327842781716693, guid: f88f13e0c4961cd47919de7727b58bf3, type: 3}
+  - role: 3
+    mesh: {fileID: -1138808213271227934, guid: e3161b9b8df590545bec5e4df3b5bef3, type: 3}
+  - role: 4
+    mesh: {fileID: -6838044091917511179, guid: 07c1a31c0c788264ea4ab64f2a08440e, type: 3}
+  - role: 4
+    mesh: {fileID: 5572830323924273705, guid: 9ebe9b9d0a414394b8317754f47ceee6, type: 3}
+  - role: 5
+    mesh: {fileID: 4107385970996519793, guid: 022aaf74469f127439816b1d9f6c0c07, type: 3}
+  - role: 5
+    mesh: {fileID: -8465783045285993308, guid: 55e83c9d9384b3a4095842c29dc1d1cd, type: 3}
+  - role: 6
+    mesh: {fileID: -487575809773705892, guid: 2a0ac412e0cf03243b91373adb5c67a5, type: 3}
+  - role: 8
+    mesh: {fileID: -8171400112905313076, guid: a2839fbb9cc277044aa378ec09edfc1d, type: 3}
+  - role: 8
+    mesh: {fileID: 4209522384639635527, guid: f3901127cbe4b8347a8457be2156f0b6, type: 3}
+  - role: 9
+    mesh: {fileID: 4031181838993041643, guid: c58d5de781e517b439860b3946f8f756, type: 3}
+  - role: 10
+    mesh: {fileID: 2851702812317201812, guid: e336b0c6aab9dcf47b39a921ba9c61de, type: 3}
+  - role: 11
+    mesh: {fileID: 3945452429220067792, guid: cae7b5268942e964baa57466e11ae2d6, type: 3}
+  - role: 12
+    mesh: {fileID: -8884567028769224681, guid: b3546c1f25f36134f89575c3f21e037e, type: 3}
+  - role: 13
+    mesh: {fileID: -5379673048731891727, guid: 17d3caed1405192448b918198b71f520, type: 3}
+  - role: 14
+    mesh: {fileID: -7932151579986230631, guid: 5c7bfd61ce6ddbc43ba149546bad8976, type: 3}
+  - role: 14
+    mesh: {fileID: 9049569078742781315, guid: 6127341843c230541b44cae5a1f09aba, type: 3}
+  grass: {fileID: 2800000, guid: 819311b7a66a8f740b104cf9f9ffadf5, type: 3}
+  path: {fileID: 2800000, guid: c2e975e8a074dff45aee75e580a54344, type: 3}
+  stone: {fileID: 2800000, guid: a22f74dadcc373b4da1943778db036d4, type: 3}
+  ground: {fileID: 4800000, guid: 1a4f99be0290c2144800e8c3f53d71ef, type: 3}
+  foliage: {fileID: 4800000, guid: 7e1bcd0bd89cbd243ba775fb34c172dd, type: 3}

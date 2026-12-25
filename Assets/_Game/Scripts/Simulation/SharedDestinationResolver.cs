@@ -64,6 +64,17 @@ namespace FantasyRTS.Simulation
                 profiles.Add(snapshot.Profile.Id, new ProfileRegions(snapshot, layout));
         }
 
+        internal bool CanReachExact(Vector3 from,Vector3 to)
+        {
+            var data=profiles[MovementProfile.DefaultLand.Id];
+            var snapshot=data.Snapshot;
+            if(!snapshot.TryWorldToCell(from,out int x,out int z) ||
+                !snapshot.TryWorldToCell(to,out int u,out int v)) return false;
+            int region=data.Regions[z*snapshot.Width+x];
+            return region>=0 && region==data.Regions[v*snapshot.Width+u] &&
+                world.IsSegmentTraversable(snapshot.Profile.Id,to,to);
+        }
+
         public bool TryResolve(UnitState unit, Vector3 clicked, out Vector3 destination)
         {
             destination = clicked;

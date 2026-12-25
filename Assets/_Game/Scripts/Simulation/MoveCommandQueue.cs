@@ -11,6 +11,8 @@ namespace FantasyRTS.Simulation
         private readonly List<NavigationAssignedSlot> assigned = new List<NavigationAssignedSlot>();
         private long sharedMoveId;
         private SharedDestinationResolver sharedDestinations;
+        private NavigationPlanner planner;
+        public void ConfigurePlanner(NavigationPlanner value) => planner=value;
         public event Action<int, IReadOnlyList<NavigationAssignedSlot>, long> GroupAccepted;
 
         public MoveCommandQueue(UnitRegistry registry, SimulationClock clock, bool subscribeToClock = true)
@@ -55,22 +57,46 @@ namespace FantasyRTS.Simulation
                     continue;
 
                 AssignDestinations(command);
-                GroupAccepted?.Invoke(command.PlayerId, assigned, tick);
+                if (assigned.Count!=0) GroupAccepted?.Invoke(command.PlayerId, assigned, tick);
             }
         }
 
         private void AssignDestinations(MoveCommand command)
         {
             assigned.Clear();
-            long group = command.UnitIds.Count > 1 ? checked(++sharedMoveId) : 0;
-            foreach (int id in command.UnitIds)
+            long group = 0;
+            if(command.Slots==null && command.UnitIds.Count>1)
             {
-                var destination = command.Destination;
+                // Preserve local avoidance wait counters across repeated group clicks.
+                if(planner!=null && registry.TryGet(command.UnitIds[0],out var first))
+                {
+                    group=first.SharedMoveId;
+                    foreach(int id in command.UnitIds)
+                        if(!registry.TryGet(id,out var member) || member.SharedMoveId!=group ||
+                            !member.Destination.HasValue ||
+                            !planner.SameGoalCell(member.Destination.Value,command.Destination))
+                        {
+                            group=0;
+                            break;
+                        }
+                }
+                if(group==0) group=checked(++sharedMoveId);
+            }
+            for(int index=0;index<command.UnitIds.Count;index++)
+            {
+                int id=command.UnitIds[index];
+                var destination = command.Slots==null ? command.Destination : command.Slots[index];
                 if (group != 0 && sharedDestinations != null &&
                     registry.TryGet(id, out var unit) &&
                     !sharedDestinations.TryResolve(unit, destination, out destination))
                 {
                     registry.SetDestination(id, null);
+                    continue;
+                }
+                if (planner!=null && registry.TryGet(id,out var current) &&
+                    (current.SharedMoveId==0)==(group==0) && planner.Retarget(current,destination))
+                {
+                    registry.SetMotion(id,current.Position,destination,current.PreviousPosition,group);
                     continue;
                 }
                 registry.SetDestination(id, destination, group);

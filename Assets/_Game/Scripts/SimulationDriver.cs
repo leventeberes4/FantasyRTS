@@ -26,6 +26,26 @@ public sealed class SimulationDriver : MonoBehaviour
     public MoveCommandQueue Commands { get; private set; }
     public MovementSystem Movement { get; private set; }
     public NavigationPlanner Planner { get; private set; }
+    public FrontierMap Battlefield { get; set; }
+    public event System.Action AfterMovement;
+    static readonly Unity.Profiling.ProfilerMarker RebuildMarker = new("RTS.RebuildRoutes");
+    static readonly Unity.Profiling.ProfilerMarker TopologyMarker = new("RTS.BuildSectorTopologies");
+
+    public void RebuildRoutes()
+    {
+        if (Movement == null) return;
+        using var sample = RebuildMarker.Auto();
+        Commands.GroupAccepted -= AcceptGroup;
+        Movement.Dispose();
+        Planner?.Dispose();
+        CreateMovement();
+        // The hierarchical planner picks up retained destinations on its next
+        // tick. Re-submitting each unit separately would split shared groups.
+        if (Planner != null) return;
+        foreach (var u in GetComponent<UnitPresentation>().Registry.Units)
+            if (u.Destination.HasValue)
+                Commands.TrySubmit(new MoveCommand(u.OwnerId, new[] {u.UnitId}, u.Destination.Value));
+    }
 
     private void Awake()
     {
@@ -34,6 +54,12 @@ public sealed class SimulationDriver : MonoBehaviour
     }
 
     private void Start()
+    {
+        CreateMovement();
+        Clock.Ticked += ProcessTick;
+    }
+
+    private void CreateMovement()
     {
         // All scene grids have completed Awake before the first simulation tick.
         int budget = pathfindingBudget;
@@ -56,6 +82,7 @@ public sealed class SimulationDriver : MonoBehaviour
             for (int i = 0; i < profiles.Length; i++)
                 profiles[i] = new MovementProfile(i, clearanceRadii[i], MovementProfile.LandTerrain);
             world = new NavigationWorld(navigation.Grid, profiles);
+            Battlefield?.ApplyCosts(world);
             layout = new SectorLayout(world.Width, world.Depth, sectorSize, sectorSize);
             snapshots = new NavigationProfileSnapshot[profiles.Length];
             for (int i = 0; i < profiles.Length; i++)
@@ -69,9 +96,12 @@ public sealed class SimulationDriver : MonoBehaviour
                 throw new System.InvalidOperationException("Hierarchical movement requires Development Navigation.");
             var topologies = new SectorTopology[snapshots.Length];
             var builder = new SectorTopologyBuilder(layout);
-            for (int i = 0; i < snapshots.Length; i++)
-                topologies[i] = builder.Build(snapshots[i]);
+            using (TopologyMarker.Auto())
+                for (int i = 0; i < snapshots.Length; i++)
+                    topologies[i] = builder.Build(snapshots[i]);
             Planner = new NavigationPlanner(registry, world, 1, topologies, new NavigationFieldCache());
+            Commands.ConfigurePlanner(Planner);
+            if(world.CellCount<=10000) Planner.EnableFirstStep(4096);
             Commands.GroupAccepted += AcceptGroup;
             Movement = new MovementSystem(registry, Clock, Planner,
                 new NavigationWorkBudget(graphBudget, sectorBudget, publicationBudget, scratchTasks),
@@ -81,7 +111,6 @@ public sealed class SimulationDriver : MonoBehaviour
             Movement = new MovementSystem(registry, Clock, navigation != null ? navigation.Grid : null,
                 budget, subscribeToClock: false, sharedDestinations: sharedDestinations,
                 settlementGap: restingClearanceGap);
-        Clock.Ticked += ProcessTick;
     }
 
     private void AcceptGroup(int ownerId, System.Collections.Generic.IReadOnlyList<NavigationAssignedSlot> slots, long tick)
@@ -91,6 +120,7 @@ public sealed class SimulationDriver : MonoBehaviour
     {
         Commands.ProcessTick(tick);
         Movement.ProcessTick(tick);
+        AfterMovement?.Invoke();
     }
 
     private void OnDestroy()

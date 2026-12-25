@@ -59,11 +59,14 @@ namespace FantasyRTS.Simulation
         public bool IsWalkable(Vector3 position) =>
             TryWorldToCell(position, out int x, out int z) && IsWalkable(x, z);
 
+        public long Revision { get; private set; }
+
         public bool TrySetBlocked(int x, int z, bool value = true)
         {
             if (!Contains(x, z))
                 return false;
 
+            if(blocked[z*Width+x]!=value) Revision++;
             blocked[z * Width + x] = value;
             return true;
         }
